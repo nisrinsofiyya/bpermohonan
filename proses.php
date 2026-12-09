@@ -80,20 +80,7 @@ if (!empty($ralat)) {
     exit;
 }
 
-// 12. SIMPAN DATA DALAM SESSION
-$_SESSION["form_data"] = $data;
-
-// 13. SIMPAN DATA DALAM COOKIES
-foreach ($data as $key => $value) {
-    setcookie(
-        "permohonan_" . $key,
-        $value,
-        time() + (86400 * 7),
-        "/"
-    );
-}
-
-// 14. SAMBUNG KE MYSQL
+// 12. SAMBUNG KE MYSQL
 $conn = new mysqli(
     "localhost",
     "root",
@@ -101,14 +88,14 @@ $conn = new mysqli(
     "permohonan_db"
 );
 
-// 15. SEMAK SAMBUNGAN MYSQL
+// 13. SEMAK SAMBUNGAN MYSQL
 if ($conn->connect_error) {
     die("Sambungan MySQL gagal: " . $conn->connect_error);
 }
 
 $conn->set_charset("utf8mb4");
 
-// 16. SEMAK REKOD DALAM DATABASE
+// 14. SEMAK REKOD DALAM DATABASE
 $check = $conn->query(
     "SELECT id FROM permohonan WHERE id = 1"
 );
@@ -117,7 +104,7 @@ if (!$check) {
     die("Ralat semakan database: " . $conn->error);
 }
 
-// 17. UPDATE JIKA REKOD WUJUD
+// 15. UPDATE JIKA REKOD WUJUD
 if ($check->num_rows > 0) {
 
     $stmt = $conn->prepare(
@@ -149,7 +136,7 @@ if ($check->num_rows > 0) {
 
 }
 
-// 18. INSERT JIKA REKOD BELUM WUJUD
+// 16. INSERT JIKA REKOD BELUM WUJUD
 else {
 
     $stmt = $conn->prepare(
@@ -175,21 +162,35 @@ else {
 
 }
 
-// 19. JALANKAN QUERY
+// 17. JALANKAN QUERY
 if (!$stmt->execute()) {
     die("Gagal menyimpan data: " . $stmt->error);
 }
 
-// 20. TUTUP STATEMENT DAN DATABASE
+// 18. TUTUP STATEMENT DAN DATABASE
 $stmt->close();
+$check->close();
 $conn->close();
 
-// 21. PADAM DATA LAMA DAN RALAT
+// 19. SIMPAN DATA DALAM SESSION
+$_SESSION["form_data"] = $data;
+
+// 20. SIMPAN DATA DALAM COOKIES
+foreach ($data as $key => $value) {
+    setcookie(
+        "permohonan_" . $key,
+        $value,
+        time() + (86400 * 7),
+        "/"
+    );
+}
+
+// 21. PADAM DATA RALAT LAMA
 unset($_SESSION["errors"]);
 unset($_SESSION["old"]);
 
-// 22. KEMBALI KE BORANG
-header("Location: index.php");
+// 22. PAPAR HALAMAN BERJAYA DALAM INDEX
+header("Location: index.php?status=berjaya");
 exit;
 
 ?>
