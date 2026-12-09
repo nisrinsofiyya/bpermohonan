@@ -1,8 +1,74 @@
 
+<?php
+session_start();
+
+$sumber = $_GET["sumber"] ?? "";
+
+$dataPapar = [];
+
+if ($sumber === "session") {
+
+    $dataPapar = $_SESSION["form_data"] ?? [];
+
+}
+
+elseif ($sumber === "cookies") {
+
+    foreach (
+        ["nama", "no_kp", "email", "matrik", "program", "tarikh", "tujuan"]
+        as $key
+    ) {
+
+        $cookieName = "permohonan_" . $key;
+
+        if (isset($_COOKIE[$cookieName])) {
+
+            $dataPapar[$key] = $_COOKIE[$cookieName];
+
+        }
+
+    }
+
+}
+
+elseif ($sumber === "mysql") {
+
+    $conn = new mysqli(
+        "localhost",
+        "root",
+        "",
+        "permohonan_db"
+    );
+
+    if (!$conn->connect_error) {
+
+        $conn->set_charset("utf8mb4");
+
+        $result = $conn->query(
+            "SELECT * FROM permohonan WHERE id = 1"
+        );
+
+        if ($result && $result->num_rows > 0) {
+
+            $dataPapar = $result->fetch_assoc();
+
+        }
+
+        $conn->close();
+
+    }
+
+}
+
+$nilai = $dataPapar;
+?>
+
 <!DOCTYPE html>
 <html lang="ms">
+
 <head>
     <meta charset="UTF-8">
+
     <title>Borang Permohonan Cuti Sakit</title>
 
     <link
@@ -16,6 +82,7 @@
 <div class="container mt-4">
 
     <div class="text-end mb-3">
+
         <a href="index.php?sumber=session" class="btn btn-primary">
             Session
         </a>
@@ -27,6 +94,7 @@
         <a href="index.php?sumber=mysql" class="btn btn-primary">
             MySQL
         </a>
+
     </div>
 
     <h1 class="text-center mb-4">
@@ -35,52 +103,116 @@
 
     <form action="proses.php" method="POST">
 
-<label for="nama" class="form-label">
-    Nama <span class="text-danger">*</span>
-</label>
-        <input type="text" id="nama" name="nama" class="form-control">
+        <div class="mb-3">
 
-        <br>
+            <label for="nama" class="form-label">
+                Nama <span class="text-danger">*</span>
+            </label>
 
-        <label for="no_kp" class="form-label">
-    No. Kad Pengenalan <span class="text-danger">*</span>
-</label>
-        <input type="text" id="no_kp" name="no_kp" class="form-control">
+            <input
+                type="text"
+                class="form-control"
+                id="nama"
+                name="nama"
+                value="<?= htmlspecialchars($nilai["nama"] ?? "") ?>"
+            >
 
-        <br>
+        </div>
 
-        <label for="email" class="form-label">
-    Email <span class="text-danger">*</span>
-</label>
-        <input type="email" id="email" name="email" class="form-control">
+        <div class="mb-3">
 
-        <br>
+            <label for="no_kp" class="form-label">
+                No. Kad Pengenalan <span class="text-danger">*</span>
+            </label>
 
-        <label for="matrik" class="form-label">No. Matrik</label>
-        <input type="text" id="matrik" name="matrik" class="form-control">
+            <input
+                type="text"
+                class="form-control"
+                id="no_kp"
+                name="no_kp"
+                value="<?= htmlspecialchars($nilai["no_kp"] ?? "") ?>"
+            >
 
-        <br>
+        </div>
 
-        <label for="program" class="form-label">
-    Program <span class="text-danger">*</span>
-</label>
-        <input type="text" id="program" name="program" class="form-control">
+        <div class="mb-3">
 
-        <br>
+            <label for="email" class="form-label">
+                Email <span class="text-danger">*</span>
+            </label>
 
-        <label for="tarikh" class="form-label">
-    Tarikh <span class="text-danger">*</span>
-</label>
-        <input type="date" id="tarikh" name="tarikh" class="form-control">
+            <input
+                type="email"
+                class="form-control"
+                id="email"
+                name="email"
+                value="<?= htmlspecialchars($nilai["email"] ?? "") ?>"
+            >
 
-        <br>
+        </div>
 
-        <label for="tujuan" class="form-label">
-    Tujuan <span class="text-danger">*</span>
-</label>
-        <textarea id="tujuan" name="tujuan" class="form-control"></textarea>
+        <div class="mb-3">
 
-        <br>
+            <label for="matrik" class="form-label">
+                No. Matrik
+            </label>
+
+            <input
+                type="text"
+                class="form-control"
+                id="matrik"
+                name="matrik"
+                value="<?= htmlspecialchars($nilai["matrik"] ?? "") ?>"
+            >
+
+        </div>
+
+        <div class="mb-3">
+
+            <label for="program" class="form-label">
+                Program <span class="text-danger">*</span>
+            </label>
+
+            <input
+                type="text"
+                class="form-control"
+                id="program"
+                name="program"
+                value="<?= htmlspecialchars($nilai["program"] ?? "") ?>"
+            >
+
+        </div>
+
+        <div class="mb-3">
+
+            <label for="tarikh" class="form-label">
+                Tarikh <span class="text-danger">*</span>
+            </label>
+
+            <input
+                type="date"
+                class="form-control"
+                id="tarikh"
+                name="tarikh"
+                value="<?= htmlspecialchars($nilai["tarikh"] ?? "") ?>"
+            >
+
+        </div>
+
+        <div class="mb-3">
+
+            <label for="tujuan" class="form-label">
+                Tujuan <span class="text-danger">*</span>
+            </label>
+
+            <textarea
+                class="form-control"
+                id="tujuan"
+                name="tujuan"
+                rows="3"
+            ><?= htmlspecialchars($nilai["tujuan"] ?? "") ?></textarea>
+
+        </div>
 
         <button type="submit" class="btn btn-primary">
             Hantar
