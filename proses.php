@@ -66,6 +66,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 session_start();
 $_SESSION["form_data"] = $data;
 
+foreach ($data as $key => $value) {
+    setcookie("permohonan_" . $key, (string) $value, time() + 120, "/");
+}
+
 header("Location: index.php");
 exit;
 
