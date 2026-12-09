@@ -35,17 +35,23 @@
 
     <form action="proses.php" method="POST">
 
-        <label for="nama" class="form-label">Nama</label>
+<label for="nama" class="form-label">
+    Nama <span class="text-danger">*</span>
+</label>
         <input type="text" id="nama" name="nama" class="form-control">
 
         <br>
 
-        <label for="no_kp" class="form-label">No. Kad Pengenalan</label>
+        <label for="no_kp" class="form-label">
+    No. Kad Pengenalan <span class="text-danger">*</span>
+</label>
         <input type="text" id="no_kp" name="no_kp" class="form-control">
 
         <br>
 
-        <label for="email" class="form-label">Email</label>
+        <label for="email" class="form-label">
+    Email <span class="text-danger">*</span>
+</label>
         <input type="email" id="email" name="email" class="form-control">
 
         <br>
@@ -55,17 +61,23 @@
 
         <br>
 
-        <label for="program" class="form-label">Program</label>
+        <label for="program" class="form-label">
+    Program <span class="text-danger">*</span>
+</label>
         <input type="text" id="program" name="program" class="form-control">
 
         <br>
 
-        <label for="tarikh" class="form-label">Tarikh</label>
+        <label for="tarikh" class="form-label">
+    Tarikh <span class="text-danger">*</span>
+</label>
         <input type="date" id="tarikh" name="tarikh" class="form-control">
 
         <br>
 
-        <label for="tujuan" class="form-label">Tujuan</label>
+        <label for="tujuan" class="form-label">
+    Tujuan <span class="text-danger">*</span>
+</label>
         <textarea id="tujuan" name="tujuan" class="form-control"></textarea>
 
         <br>
