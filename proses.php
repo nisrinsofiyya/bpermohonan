@@ -66,6 +66,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 session_start();
 $_SESSION["form_data"] = $data;
 
+$conn = new mysqli("localhost", "root", "", "permohonan_db");
+
+if ($conn->connect_error) {
+    die("Sambungan MySQL gagal: " . $conn->connect_error);
+}
+
+$conn->set_charset("utf8mb4");
+
 foreach ($data as $key => $value) {
     setcookie("permohonan_" . $key, (string) $value, time() + 120, "/");
 }
