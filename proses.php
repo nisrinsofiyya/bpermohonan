@@ -63,6 +63,64 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     "tujuan" => $tujuan
 ];
 
+$check = $conn->query("SELECT id FROM permohonan WHERE id = 1");
+
+if (!$check) {
+    die("Ralat semakan rekod: " . $conn->error);
+}
+
+if ($check->num_rows > 0) {
+
+    $stmt = $conn->prepare(
+        "UPDATE permohonan SET
+        nama = ?,
+        no_kp = ?,
+        email = ?,
+        matrik = ?,
+        program = ?,
+        tarikh = ?,
+        tujuan = ?
+        WHERE id = 1"
+    );
+
+    $stmt->bind_param(
+        "sssssss",
+        $data["nama"],
+        $data["no_kp"],
+        $data["email"],
+        $data["matrik"],
+        $data["program"],
+        $data["tarikh"],
+        $data["tujuan"]
+    );
+
+} else {
+
+    $stmt = $conn->prepare(
+        "INSERT INTO permohonan
+        (id, nama, no_kp, email, matrik, program, tarikh, tujuan)
+        VALUES (1, ?, ?, ?, ?, ?, ?, ?)"
+    );
+
+    $stmt->bind_param(
+        "sssssss",
+        $data["nama"],
+        $data["no_kp"],
+        $data["email"],
+        $data["matrik"],
+        $data["program"],
+        $data["tarikh"],
+        $data["tujuan"]
+    );
+}
+
+if (!$stmt->execute()) {
+    die("Ralat menyimpan data: " . $stmt->error);
+}
+
+$stmt->close();
+$conn->close();
+
 session_start();
 $_SESSION["form_data"] = $data;
 
