@@ -53,7 +53,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit;
     }
 
-    echo "Validasi berjaya.";
+    $data = [
+    "nama" => $nama,
+    "no_kp" => $no_kp,
+    "email" => $email,
+    "matrik" => $matrik,
+    "program" => $program,
+    "tarikh" => $tarikh,
+    "tujuan" => $tujuan
+];
+
+session_start();
+$_SESSION["form_data"] = $data;
+
+header("Location: index.php");
+exit;
 
 } else {
     header("Location: index.php");
