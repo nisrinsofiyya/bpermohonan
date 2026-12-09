@@ -73,7 +73,6 @@ if (empty($tujuan)) {
 
 // 11. JIKA ADA RALAT, KEMBALI KE BORANG
 if (!empty($ralat)) {
-
     $_SESSION["errors"] = $ralat;
     $_SESSION["old"] = $data;
 
@@ -86,14 +85,12 @@ $_SESSION["form_data"] = $data;
 
 // 13. SIMPAN DATA DALAM COOKIES
 foreach ($data as $key => $value) {
-
     setcookie(
         "permohonan_" . $key,
         $value,
         time() + (86400 * 7),
         "/"
     );
-
 }
 
 // 14. SAMBUNG KE MYSQL
@@ -135,6 +132,10 @@ if ($check->num_rows > 0) {
         WHERE id = 1"
     );
 
+    if (!$stmt) {
+        die("Ralat SQL UPDATE: " . $conn->error);
+    }
+
     $stmt->bind_param(
         "sssssss",
         $nama,
@@ -157,6 +158,10 @@ else {
         VALUES (1, ?, ?, ?, ?, ?, ?, ?)"
     );
 
+    if (!$stmt) {
+        die("Ralat SQL INSERT: " . $conn->error);
+    }
+
     $stmt->bind_param(
         "sssssss",
         $nama,
@@ -175,14 +180,15 @@ if (!$stmt->execute()) {
     die("Gagal menyimpan data: " . $stmt->error);
 }
 
+// 20. TUTUP STATEMENT DAN DATABASE
 $stmt->close();
 $conn->close();
 
-// 20. PADAM DATA LAMA DAN RALAT
+// 21. PADAM DATA LAMA DAN RALAT
 unset($_SESSION["errors"]);
 unset($_SESSION["old"]);
 
-// 21. KEMBALI KE BORANG
+// 22. KEMBALI KE BORANG
 header("Location: index.php");
 exit;
 
