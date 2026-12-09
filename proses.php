@@ -185,7 +185,6 @@ foreach ($data as $key => $value) {
     );
 }
 
-// 21. PADAM DATA RALAT LAMA
 unset($_SESSION["errors"]);
 unset($_SESSION["old"]);
 

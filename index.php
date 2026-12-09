@@ -398,7 +398,7 @@ unset($_SESSION["old"]);
             <!-- BUTANG HANTAR -->
 
             <button type="submit" class="btn btn-primary mb-4">
-                Hantar
+                Hantar Permohonan
             </button>
 
         </form>
